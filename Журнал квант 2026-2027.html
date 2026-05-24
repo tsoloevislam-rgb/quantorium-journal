@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Журнал Кванториум 2025-2026</title>
+    <style>
+        :root { --nav-w: 210px; --bg: #f8f9fa; --accent: #2563eb; --border: #cbd5e1; --fio-bg: #fafafa; --beige: #f5e6d8; --success: #16a34a; --saving: #f59e0b; --error: #dc2626; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: #1e293b; line-height: 1.4; font-size: 13px; }
+        nav { position: fixed; left: 0; top: 0; bottom: 0; width: var(--nav-w); background: #fff; padding: 20px; padding-bottom: 110px; box-shadow: 2px 0 8px rgba(0,0,0,0.08); z-index: 100; overflow-y: auto; }
+        nav h2 { font-size: 0.9rem; text-transform: uppercase; color: var(--accent); margin-bottom: 15px; border-bottom: 2px solid var(--accent); padding-bottom: 8px; }
+        nav ul { list-style: none; }
+        nav li { margin: 5px 0; }
+        nav a { display: block; padding: 8px 10px; text-decoration: none; color: #334155; border-radius: 6px; transition: 0.2s; font-weight: 500; }
+        nav a:hover { background: #eff6ff; }
+        nav a.active { background: var(--accent); color: #fff; }
+        #cloud-status { margin: 15px 0 10px; font-size: 11px; text-align: center; color: #64748b; background: #f1f5f9; padding: 6px; border-radius: 6px; transition: 0.3s; border: 1px solid transparent; }
+        #cloud-status.saving { color: var(--saving); background: #fef3c7; border-color: #fde68a; }
+        #cloud-status.saved { color: var(--success); background: #dcfce7; border-color: #86efac; font-weight: 600; }
+        #cloud-status.error { color: var(--error); background: #fee2e2; border-color: #fca5a5; }
+        .clear-btn { width: 100%; margin-top: 15px; background: #dc2626; color: #fff; border: none; padding: 12px 0; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 13px; }
+        .clear-btn:hover { background: #b91c1c; }
+        main { margin-left: var(--nav-w); padding: 25px; }
+        .tab { display: none; }
+        .tab.active { display: block !important; }
+        h2.dir-title { text-align: center; margin-bottom: 20px; font-size: 1.5rem; color: var(--accent); text-transform: uppercase; border-bottom: 2px solid var(--accent); padding-bottom: 10px; }
+        .group-box { margin-bottom: 25px; background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+        h3.group-name { font-size: 1.05rem; margin-bottom: 12px; color: #0f172a; border-left: 4px solid var(--accent); padding-left: 12px; }
+        .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+        table { width: 100%; min-width: 2100px; border-collapse: collapse; table-layout: fixed; font-size: 12px; }
+        th, td { border: 1px solid var(--border); padding: 5px 3px; text-align: center; vertical-align: middle; }
+        th.month { background: #e2e8f0; font-size: 0.8rem; white-space: nowrap; }
+        th.date { background: #f1f5f9; font-weight: normal; font-size: 0.8rem; }
+        .col-num { width: 35px; }
+        .col-fio { width: 320px; min-width: 320px; text-align: left; padding-left: 8px; background: var(--fio-bg); }
+        .col-sum { background: var(--beige); width: 100px; min-width: 100px; white-space: normal; line-height: 1.2; font-weight: 600; font-size: 0.8rem; }
+        input { width: 100%; height: 100%; border: none; background: transparent; text-align: center; font: inherit; padding: 0; }
+        .col-fio input { text-align: left; padding-left: 4px; }
+        input:focus { outline: 2px solid var(--accent); background: #fff; border-radius: 2px; }
+        .calc-input:invalid { background-color: #fef2f2; }
+        .calc-input.valid-n { color: #64748b; font-style: italic; }
+        .calc-input.valid-num { color: #0f172a; font-weight: 600; }
+        #summary-table { min-width: 500px !important; }
+        #summary-table .col-num { width: 40px; }
+        #summary-table .col-fio { width: 300px; min-width: 200px; }
+        #summary-table .col-sum { width: 80px; min-width: 70px; }
+        @media print { nav, .no-print { display: none !important; } body { background: white; margin: 0; } main { margin: 0; padding: 0; } .tab { display: block !important; page-break-after: always; margin: 0; padding: 0 10mm; } .table-wrap { overflow: visible; border: none; } table { min-width: auto; width: 100%; font-size: 9pt; } th, td { padding: 2px; } .col-sum, .col-fio { background-color: var(--beige) !important; -webkit-print-color-adjust: exact; } }
+    </style>
+</head>
+<body>
+
+<nav>
+    <h2>Направления</h2>
+    <ul>
+        <li><a href="#it" data-target="it" class="active">IT</a></li>
+        <li><a href="#chess" data-target="chess">Шахматы</a></li>
+        <li><a href="#robo" data-target="robo">Робо</a></li>
+        <li><a href="#energy" data-target="energy">Энерджи</a></li>
+        <li><a href="#section-3d" data-target="section-3d">3D</a></li>
+        <li><a href="#airo" data-target="airo">Аэро</a></li>
+        <li><a href="#auto" data-target="auto">Авто</a></li>
+        <li><a href="#english" data-target="english">Английский</a></li>
+        <li><a href="#total-coins" data-target="total-coins">Общее количество коинов</a></li>
+    </ul>
+    <div id="cloud-status">☁️ Подключение...</div>
+    <button id="clear-journal-btn" class="clear-btn">🗑️ Очистить журнал</button>
+</nav>
+
+<main id="app"></main>
+
+<script>
+    // 🔑 ВАША ССЫЛКА
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwaytq7vsFBsyIqoxRxWIW0Amw5_TZJ_REdp1lyq4kHVwZp85cX2D8nVCOPcGZAWVGO/exec';
+
+    const COLS_PER_MONTH = 6;
+    const MONTHS_1 = ['СЕНТЯБРЬ','ОКТЯБРЬ','НОЯБРЬ','ДЕКАБРЬ'];
+    const MONTHS_2 = ['ЯНВАРЬ','ФЕВРАЛЬ','МАРТ','АПРЕЛЬ','МАЙ'];
+
+    const directions = [
+        { id: 'it', name: 'IT-квантум', groups: ['1 группа (вторник)', '2 группа (вторник)', '1 группа (четверг)', '2 группа (четверг)'] },
+        { id: 'chess', name: 'Шахматы', groups: ['1 группа (вторник)', '2 группа (вторник)', '1 группа (пятница)', '2 группа (пятница)'] },
+        { id: 'robo', name: 'Робо-квантум', groups: ['1 группа (понедельник)', '2 группа (вторник)', '3 группа (среда)', '4 группа (пятница)', 'РОББО'] },
+        { id: 'energy', name: 'Энерджи-квантум', groups: ['1 группа (вторник)', '2 группа (вторник)', '1 группа (четверг)', '2 группа (четверг)'] },
+        { id: 'section-3d', name: '3D-квантум', groups: ['1 группа (вторник)', '2 группа (вторник)', '1 группа (четверг)', '2 группа (четверг)'] },
+        { id: 'airo', name: 'Аэро-квантум', groups: ['1 группа (пн/ср)', '2 группа', '3 группа', '4 группа'] },
+        { id: 'auto', name: 'Авто-квантум', groups: ['1 группа (вт-чт)', '2 группа (вт)', '1 группа (чт)', '2 группа (чт)'] },
+        { id: 'english', name: 'Английский-квантум', groups: ['1 группа (пн)', '2 группа (ср)', '3 группа (пт)', '4 группа'] }
+    ];
+
+    let saveTimer = null;
+
+    function setStatus(text, type) {
+        const el = document.getElementById('cloud-status');
+        el.textContent = text;
+        el.className = type;
+    }
+
+    async function loadFromCloud() {
+        setStatus('⏳ Загрузка...', 'saving');
+        try {
+            const res = await fetch(SCRIPT_URL);
+            const text = await res.text();
+            if (text && text !== "null") {
+                applyData(JSON.parse(text));
+                setStatus('✅ Загружено', 'saved');
+            } else {
+                setStatus('☁️ Готово к работе', 'saved');
+            }
+        } catch (e) {
+            console.error(e);
+            setStatus('❌ Ошибка загрузки', 'error');
+        }
+    }
+
+    async function saveToCloud(data) {
+        setStatus('💾 Сохранение...', 'saving');
+        try {
+            const response = await fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            setStatus('✅ Сохранено', 'saved');
+        } catch (e) {
+            console.error(e);
+            setStatus('❌ Ошибка', 'error');
+        }
+    }
+
+    function collectData() {
+        const data = {};
+        document.querySelectorAll('[data-save-key]').forEach(el => {
+            data[el.dataset.saveKey] = el.tagName === 'INPUT' ? el.value : el.textContent;
+        });
+        return data;
+    }
+
+    function applyData(data) {
+        if (!data) return;
+        document.querySelectorAll('[data-save-key]').forEach(el => {
+            const k = el.dataset.saveKey;
+            if (data[k] !== undefined) {
+                if (el.tagName === 'INPUT') {
+                    el.value = data[k];
+                    if (el.classList.contains('calc-input')) updateCoinInputStyle(el);
+                } else {
+                    el.textContent = data[k];
+                }
+            }
+        });
+        updateGlobalSummary();
+    }
+
+    function syncToCloud() {
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => saveToCloud(collectData()), 1000);
+    }
+
+    function clearFromCloud() {
+        document.querySelectorAll('[data-save-key]').forEach(el => {
+            if (el.tagName === 'INPUT') {
+                el.value = '';
+                if (el.classList.contains('calc-input')) el.classList.remove('valid-n', 'valid-num');
+            } else {
+                el.textContent = el.classList.contains('col-sum') ? '0' : '';
+            }
+        });
+        updateGlobalSummary();
+        saveToCloud({});
+    }
+
+    function validateCoinInput(value) {
+        value = value.slice(0, 1).toLowerCase();
+        return (value === 'н' || /^[1-5]$/.test(value)) ? value : '';
+    }
+
+    function allowOnlyCoinKeys(event) {
+        const allowed = ['н', 'Н', '1', '2', '3', '4', '5', 'Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Tab', 'Enter'];
+        if (!allowed.includes(event.key) && event.key.length === 1) event.preventDefault();
+    }
+
+    function updateCoinInputStyle(input) {
+        const val = input.value.trim().toLowerCase();
+        input.classList.remove('valid-n', 'valid-num');
+        if (val === 'н') input.classList.add('valid-n');
+        else if (/^[1-5]$/.test(val)) input.classList.add('valid-num');
+    }
+
+    function buildTable(dirId, gIdx) {
+        const totalCols1 = MONTHS_1.length * COLS_PER_MONTH;
+        const totalCols2 = MONTHS_2.length * COLS_PER_MONTH;
+
+        let html = `<div class="table-wrap"><table><colgroup>
+            <col style="width:35px">
+            <col style="width:320px">
+            <col style="width:36px" span="${totalCols1}">
+            <col style="width:100px" span="2">
+            <col style="width:36px" span="${totalCols2}">
+            <col style="width:100px" span="2">
+        </colgroup><thead><tr>`;
+        
+        html += `<th rowspan="2" class="col-num">№</th>`;
+        html += `<th rowspan="2" class="col-fio">ФИО обучающегося</th>`;
+        MONTHS_1.forEach(m => html += `<th colspan="${COLS_PER_MONTH}" class="month">${m}</th>`);
+        html += `<th rowspan="2" class="col-sum">Кол-во коинов<br>1 п/г</th>`;
+        html += `<th rowspan="2" class="col-sum">Кол-во пропусков<br>1 п/г</th>`;
+        MONTHS_2.forEach(m => html += `<th colspan="${COLS_PER_MONTH}" class="month">${m}</th>`);
+        html += `<th rowspan="2" class="col-sum">Кол-во коинов<br>2 п/г</th>`;
+        html += `<th rowspan="2" class="col-sum">Кол-во пропусков<br>2 п/г</th>`;
+        html += `</tr><tr>`;
+        
+        for(let i=0; i<totalCols1; i++) html += `<th class="date"></th>`;
+        for(let i=0; i<totalCols2; i++) html += `<th class="date"></th>`;
+        html += `</tr></thead><tbody>`;
+
+        for(let r=1; r<=15; r++) {
+            html += `<tr>`;
+            html += `<td class="col-num">${r}</td>`;
+            html += `<td class="col-fio"><input type="text" placeholder="ФИО" data-save-key="f_${dirId}_${gIdx}_${r}"></td>`;
+            
+            for(let c=0; c<totalCols1; c++) {
+                html += `<td><input type="text" data-save-key="h1_${dirId}_${gIdx}_${r}_${c}" data-half="1" class="calc-input" placeholder="" maxlength="1" oninput="handleCoinInput(this)" onkeydown="allowOnlyCoinKeys(event)"></td>`;
+            }
+            html += `<td class="col-sum sum-1" data-save-key="s1_${dirId}_${gIdx}_${r}">0</td>`;
+            html += `<td class="col-sum abs-1" data-save-key="a1_${dirId}_${gIdx}_${r}">0</td>`;
+
+            for(let c=0; c<totalCols2; c++) {
+                html += `<td><input type="text" data-save-key="h2_${dirId}_${gIdx}_${r}_${c}" data-half="2" class="calc-input" placeholder="" maxlength="1" oninput="handleCoinInput(this)" onkeydown="allowOnlyCoinKeys(event)"></td>`;
+            }
+            html += `<td class="col-sum sum-2" data-save-key="s2_${dirId}_${gIdx}_${r}">0</td>`;
+            html += `<td class="col-sum abs-2" data-save-key="a2_${dirId}_${gIdx}_${r}">0</td>`;
+            
+            html += `</tr>`;
+        }
+        html += `</tbody></table></div>`;
+        return html;
+    }
+
+    function handleCoinInput(input) {
+        const originalValue = input.value;
+        input.value = validateCoinInput(originalValue);
+        updateCoinInputStyle(input);
+        if (input.classList.contains('calc-input')) {
+            recalculateRow(input.closest('tr'), input.dataset.half);
+        }
+        syncToCloud();
+    }
+
+    function recalculateRow(row, half) {
+        let sum = 0, absences = 0;
+        row.querySelectorAll(`.calc-input[data-half="${half}"]`).forEach(inp => {
+            const val = inp.value.trim().toLowerCase();
+            if (/^[1-5]$/.test(val)) sum += parseInt(val);
+            else if (val === 'н') absences++;
+        });
+        
+        const sumCell = row.querySelector(`.sum-${half}`);
+        if (sumCell) sumCell.textContent = sum;
+        const absCell = row.querySelector(`.abs-${half}`);
+        if (absCell) absCell.textContent = absences;
+    }
+
+    function updateGlobalSummary() {
+        const studentMap = new Map();
+        document.querySelectorAll('.col-fio input').forEach(input => {
+            const name = input.value.trim();
+            if (!name) return;
+            const row = input.closest('tr');
+            const s1 = parseFloat(row.querySelector('.sum-1')?.textContent) || 0;
+            const s2 = parseFloat(row.querySelector('.sum-2')?.textContent) || 0;
+            const key = name.toLowerCase();
+            if (studentMap.has(key)) {
+                const ex = studentMap.get(key); ex.sum1 += s1; ex.sum2 += s2;
+            } else {
+                studentMap.set(key, { name, sum1: s1, sum2: s2 });
+            }
+        });
+
+        const students = Array.from(studentMap.values()).sort((a, b) => a.name.localeCompare(b.name, 'ru'));
+        const tbody = document.getElementById('summary-tbody');
+        tbody.innerHTML = '';
+        let grand1 = 0, grand2 = 0;
+
+        students.forEach((s, idx) => {
+            grand1 += s.sum1; grand2 += s.sum2;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td class="col-num">${idx+1}</td><td style="text-align:left;padding-left:10px">${s.name}</td><td class="col-sum">${s.sum1}</td><td class="col-sum">${s.sum2}</td><td class="col-sum">${s.sum1+s.sum2}</td>`;
+            tbody.appendChild(tr);
+        });
+
+        document.getElementById('grand-1').textContent = grand1;
+        document.getElementById('grand-2').textContent = grand2;
+        document.getElementById('grand-all').textContent = grand1 + grand2;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const app = document.getElementById('app');
+        loadFromCloud();
+
+        directions.forEach((dir, idx) => {
+            const section = document.createElement('section');
+            section.id = dir.id;
+            section.className = `tab ${idx === 0 ? 'active' : ''}`;
+            
+            let inner = `<h2 class="dir-title">${dir.name}</h2>`;
+            dir.groups.forEach((g, gIdx) => {
+                inner += `<div class="group-box" data-dir="${dir.id}" data-group-idx="${gIdx}"><h3 class="group-name">${g}</h3>${buildTable(dir.id, gIdx)}</div>`;
+            });
+            section.innerHTML = inner;
+            app.appendChild(section);
+        });
+
+        const totalSection = document.createElement('section');
+        totalSection.id = 'total-coins';
+        totalSection.className = 'tab';
+        totalSection.innerHTML = `<h2 class="dir-title">Общее количество коинов</h2>
+            <div class="table-wrap"><table id="summary-table">
+                <thead><tr><th class="col-num">№</th><th class="col-fio">ФИО обучающегося</th><th class="col-sum">1 п/г</th><th class="col-sum">2 п/г</th><th class="col-sum">Итого</th></tr></thead>
+                <tbody id="summary-tbody"></tbody>
+                <tfoot><tr style="font-weight:bold;background:#f1f5f9"><td colspan="2" style="text-align:right;padding-right:15px">ВСЕГО КОИНОВ:</td><td class="col-sum" id="grand-1">0</td><td class="col-sum" id="grand-2">0</td><td class="col-sum" id="grand-all">0</td></tr></tfoot>
+            </table></div>`;
+        app.appendChild(totalSection);
+
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                link.classList.add('active');
+                const target = document.getElementById(link.dataset.target);
+                if(target) {
+                    target.classList.add('active');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+                if(link.dataset.target === 'total-coins') updateGlobalSummary();
+            });
+        });
+
+        app.addEventListener('input', function(e) {
+            if (e.target.dataset.saveKey && e.target.tagName === 'INPUT' && !e.target.classList.contains('calc-input')) {
+                syncToCloud();
+                clearTimeout(window.summaryTimer);
+                window.summaryTimer = setTimeout(updateGlobalSummary, 100);
+            }
+        });
+
+        document.getElementById('clear-journal-btn').addEventListener('click', () => {
+            const pwd = prompt("Введите пароль для очистки журнала:");
+            if (pwd === "13121992") {
+                clearFromCloud();
+                setStatus('🗑️ Очищено', 'saved');
+            } else if (pwd !== null) {
+                alert("❌ Неверный пароль!");
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
